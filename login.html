@@ -20,6 +20,29 @@
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css?v=9.9">
+    <!-- Zero Animation & Transition Rules for Login Pages -->
+    <style>
+        .login-page-body, .login-page-body *, .login-page-body *::before, .login-page-body *::after,
+        .login-wrapper, .login-wrapper *, .login-wrapper *::before, .login-wrapper *::after,
+        .login-card, .login-card *, .login-card *::before, .login-card *::after,
+        #portal-card, #portal-card *, #portal-card *::before, #portal-card *::after {
+            animation: none !important;
+            animation-duration: 0s !important;
+            animation-delay: 0s !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+            transition-delay: 0s !important;
+        }
+        .login-card, .glass-card, #portal-card, .login-wrapper,
+        .login-card:hover, .glass-card:hover, #portal-card:hover,
+        .cta-btn:hover, button:hover, a:hover {
+            transform: none !important;
+        }
+        .glass-card::after, .login-card::after, #portal-card::after {
+            display: none !important;
+            content: none !important;
+        }
+    </style>
 </head>
 <body class="light-theme login-page-body">
     <script>
@@ -42,10 +65,10 @@
         <div class="glass-card login-card" id="portal-card">
             <!-- 2-Way Merged Role Switcher Bar (Staff, Partner) -->
             <div class="portal-role-switch" style="display: flex; gap: 0.5rem; background: var(--color-bg-alt); padding: 0.35rem; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1.5rem;">
-                <button type="button" id="role-btn-staff" onclick="switchLoginRole('staff')" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; background: var(--color-sun-yellow); color: #0d1321;">
+                <button type="button" id="role-btn-staff" onclick="switchLoginRole('staff')" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; background: var(--color-sun-yellow); color: #0d1321;">
                     🔒 Staff Login
                 </button>
-                <a href="partner-portal.html" id="role-btn-partner" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; background: transparent; color: var(--color-text-muted); text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">
+                <a href="partner-portal.html" id="role-btn-partner" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; background: transparent; color: var(--color-text-muted); text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">
                     🤝 Partner Login
                 </a>
             </div>

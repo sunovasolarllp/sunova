@@ -7041,3 +7041,87 @@ table {
 }
 
 
+
+
+/* ==========================================================================
+   Complete Animation & Transition Removal for Both Logins (Staff & Partner)
+   ========================================================================== */
+.login-page-body,
+.login-page-body *,
+.login-page-body *::before,
+.login-page-body *::after,
+.login-wrapper,
+.login-wrapper *,
+.login-wrapper *::before,
+.login-wrapper *::after,
+.login-card,
+.login-card *,
+.login-card *::before,
+.login-card *::after,
+#portal-card,
+#portal-card *,
+#portal-card *::before,
+#portal-card *::after,
+.portal-role-switch,
+.portal-role-switch * {
+    animation: none !important;
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+}
+
+.login-page-body .login-card,
+.login-page-body .glass-card,
+.login-page-body #portal-card,
+.login-wrapper .login-card,
+.login-wrapper .glass-card,
+.login-wrapper #portal-card {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+.login-page-body .login-card:hover,
+.login-page-body .glass-card:hover,
+.login-page-body #portal-card:hover,
+.login-wrapper .login-card:hover,
+.login-wrapper .glass-card:hover,
+.login-wrapper #portal-card:hover {
+    transform: none !important;
+    box-shadow: 0 4px 20px var(--color-shadow) !important;
+    border-color: var(--color-border) !important;
+}
+
+.login-page-body .glass-card::after,
+.login-page-body .login-card::after,
+.login-page-body #portal-card::after,
+.login-wrapper .glass-card::after,
+.login-wrapper .login-card::after,
+.login-wrapper #portal-card::after {
+    display: none !important;
+    content: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+.login-page-body .cta-btn,
+.login-page-body .cta-btn:hover,
+.login-page-body button,
+.login-page-body button:hover,
+.login-page-body a,
+.login-page-body a:hover,
+.login-page-body input,
+.login-page-body input:focus,
+.login-page-body select,
+.login-page-body select:focus,
+.login-wrapper button,
+.login-wrapper button:hover,
+.login-wrapper a,
+.login-wrapper a:hover {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}

@@ -312,6 +312,29 @@
             }
         }
     </style>
+    <!-- Zero Animation & Transition Rules for Login Pages -->
+    <style>
+        .login-page-body, .login-page-body *, .login-page-body *::before, .login-page-body *::after,
+        .login-wrapper, .login-wrapper *, .login-wrapper *::before, .login-wrapper *::after,
+        .login-card, .login-card *, .login-card *::before, .login-card *::after,
+        #portal-card, #portal-card *, #portal-card *::before, #portal-card *::after {
+            animation: none !important;
+            animation-duration: 0s !important;
+            animation-delay: 0s !important;
+            transition: none !important;
+            transition-duration: 0s !important;
+            transition-delay: 0s !important;
+        }
+        .login-card, .glass-card, #portal-card, .login-wrapper,
+        .login-card:hover, .glass-card:hover, #portal-card:hover,
+        .cta-btn:hover, button:hover, a:hover {
+            transform: none !important;
+        }
+        .glass-card::after, .login-card::after, #portal-card::after {
+            display: none !important;
+            content: none !important;
+        }
+    </style>
 </head>
 <body class="light-theme login-page-body">
     <script>
@@ -334,10 +357,10 @@
         <div class="glass-card login-card" id="portal-card">
             <!-- 2-Way Merged Role Switcher Bar (Staff, Partner) -->
             <div class="portal-role-switch" style="display: flex; gap: 0.5rem; background: var(--color-bg-alt); padding: 0.35rem; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1.5rem;">
-                <a href="login.html?role=staff" id="role-btn-staff" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; background: transparent; color: var(--color-text-muted); text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">
+                <a href="login.html?role=staff" id="role-btn-staff" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; background: transparent; color: var(--color-text-muted); text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center;">
                     🔒 Staff Login
                 </a>
-                <button type="button" id="role-btn-partner" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: all 0.2s; background: var(--color-sun-yellow); color: #0d1321;">
+                <button type="button" id="role-btn-partner" style="flex: 1; padding: 0.6rem 0.5rem; border: none; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; background: var(--color-sun-yellow); color: #0d1321;">
                     🤝 Partner Login
                 </button>
             </div>
@@ -3411,7 +3434,7 @@
                 const slotInputId = `slot-file-input-${slot.id}`;
 
                 return `
-                <div class="portal-card-box" style="background: ${isUploaded ? 'rgba(16, 185, 129, 0.05)' : 'var(--color-bg-alt)'}; border: 1.5px solid ${isUploaded ? '#10b981' : 'var(--color-border)'}; border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; transition: all 0.2s ease;">
+                <div class="portal-card-box" style="background: ${isUploaded ? 'rgba(16, 185, 129, 0.05)' : 'var(--color-bg-alt)'}; border: 1.5px solid ${isUploaded ? '#10b981' : 'var(--color-border)'}; border-radius: 12px; padding: 0.9rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
                     <!-- Left: Icon & Document Details -->
                     <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1.2; min-width: 260px;">
                         <span style="font-size: 1.6rem; min-width: 32px; text-align: center;">${slot.icon}</span>
