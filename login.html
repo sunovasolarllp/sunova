@@ -60,11 +60,11 @@
             <div id="login-view">
                 <form id="portal-login-form" onsubmit="handlePortalLogin(event)">
                     <div class="form-group" id="group-portal-email">
-                        <label for="portal-email" id="portal-email-label">Staff ID / Mobile Number</label>
-                        <input type="text" id="portal-email" placeholder="Enter Staff ID or Mobile Number" oninput="handlePartnerCodeInput(this)" required value="">
+                        <label for="portal-email" id="portal-email-label">Staff ID / Registered Mobile</label>
+                        <input type="text" id="portal-email" placeholder="e.g. STF-01, ADMIN, or 10-digit mobile" required value="">
                     </div>
                     
-                    <!-- 👁️ Password & PIN Field with Show/Hide Eye Toggle -->
+                    <!-- Password & PIN Field with Show/Hide Eye Toggle -->
                     <div class="form-group" id="group-portal-password">
                         <label for="portal-password" id="portal-password-label">Password / Security PIN</label>
                         <div style="position: relative; display: flex; align-items: center;">
@@ -75,15 +75,25 @@
                         </div>
                     </div>
 
-                    <div id="login-feedback" class="form-feedback hidden"></div>
-                    
-                    <div id="partner-reset-pin-link" class="hidden" style="text-align: right; margin-top: -0.5rem; margin-bottom: 0.75rem;">
-                        <a href="javascript:void(0)" onclick="resetPin()" style="font-size: 0.75rem; color: var(--color-sun-yellow); text-decoration: none;">Forgot / Reset PIN?</a>
+                    <!-- Remember My ID & Staff Help -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; font-size: 0.76rem;">
+                        <label style="display: flex; align-items: center; gap: 0.4rem; color: var(--color-text-muted); cursor: pointer; user-select: none;">
+                            <input type="checkbox" id="remember-staff-id" style="accent-color: var(--color-sun-yellow);">
+                            Remember Staff ID
+                        </label>
+                        <a href="javascript:void(0)" onclick="forgotStaffCredentials()" style="color: var(--color-sun-yellow); text-decoration: none; font-weight: 600;">Forgot PIN / ID?</a>
                     </div>
 
+                    <div id="login-feedback" class="form-feedback hidden"></div>
+
                     <button type="submit" class="cta-btn primary-btn full-width" id="btn-portal-login">
-                        Sign In to Dashboard
+                        Sign In to Staff Dashboard
                     </button>
+
+                    <!-- Subtle Staff Help Box -->
+                    <div style="margin-top: 1.1rem; padding: 0.65rem 0.85rem; background: rgba(255, 183, 3, 0.08); border-radius: 8px; border: 1px dashed rgba(255, 183, 3, 0.3); font-size: 0.72rem; color: var(--color-text-muted); text-align: center; line-height: 1.4;">
+                        💡 <strong>Staff Help:</strong> Sign in with your Staff Code (e.g. <code>STF-01</code>, <code>ADMIN</code>) or 10-digit mobile number. Default PIN is the last 4 digits of your phone.
+                    </div>
                 </form>
             </div>
 
@@ -155,6 +165,22 @@
                             </div>
                         </div>
 
+                        <!-- Quick Action Shortcuts Bar for Staff -->
+                        <div class="staff-quick-actions" style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                            <a href="quotation-generator.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-sun-yellow); color: #0d1321; font-weight: 700; font-size: 0.78rem; padding: 0.5rem 0.95rem; border-radius: 8px; text-decoration: none; box-shadow: 0 2px 6px rgba(255,183,3,0.25);">
+                                ⚡ Create New Quotation
+                            </a>
+                            <a href="solar-tools.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); font-weight: 600; font-size: 0.78rem; padding: 0.5rem 0.95rem; border-radius: 8px; text-decoration: none;">
+                                📊 Solar Tools &amp; Calculator
+                            </a>
+                            <a href="kseb.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); font-weight: 600; font-size: 0.78rem; padding: 0.5rem 0.95rem; border-radius: 8px; text-decoration: none;">
+                                ⚡ KSEB Feasibility Check
+                            </a>
+                            <a href="tech-locker.html" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); font-weight: 600; font-size: 0.78rem; padding: 0.5rem 0.95rem; border-radius: 8px; text-decoration: none;">
+                                🗄️ Tech Locker &amp; Manuals
+                            </a>
+                        </div>
+
                         <!-- Staff Portal Navigation Tabs Bar -->
                         <div class="staff-nav-tabs" style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1.5px solid var(--color-border); scrollbar-width: thin;">
                             <button type="button" class="staff-tab-btn active" onclick="switchStaffPortalTab('leads')" id="staff-tab-btn-leads" style="background: var(--color-sun-yellow); color: #0d1321; border: 1px solid var(--color-sun-yellow); font-weight: 800; padding: 0.6rem 1.1rem; border-radius: 10px; cursor: pointer; font-size: 0.84rem; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap;">
@@ -195,6 +221,38 @@
                                             📥 Sync Email
                                         </button>
                                     </div>
+                                </div>
+
+                                <!-- Leads Filter & Search Toolbar -->
+                                <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 0.6rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                                    <input type="text" id="staff-lead-search" oninput="filterInquiries()" placeholder="🔍 Search customer name, phone, or location..." style="background: var(--color-bg-alt); color: var(--color-text); border: 1px solid var(--color-border); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.78rem; width: 100%; box-sizing: border-box;">
+                                    
+                                    <select id="staff-lead-status-filter" onchange="filterInquiries()" style="background: var(--color-bg-alt); color: var(--color-text); border: 1px solid var(--color-border); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+                                        <option value="All">All Statuses</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Contacted">Contacted</option>
+                                        <option value="Survey Scheduled">Survey Scheduled</option>
+                                        <option value="Quote Shared">Quote Shared</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                    
+                                    <select id="staff-lead-district-filter" onchange="filterInquiries()" style="background: var(--color-bg-alt); color: var(--color-text); border: 1px solid var(--color-border); padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600;">
+                                        <option value="All">All 14 Districts</option>
+                                        <option value="Ernakulam">Ernakulam</option>
+                                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                                        <option value="Kozhikode">Kozhikode</option>
+                                        <option value="Thrissur">Thrissur</option>
+                                        <option value="Palakkad">Palakkad</option>
+                                        <option value="Malappuram">Malappuram</option>
+                                        <option value="Kollam">Kollam</option>
+                                        <option value="Kannur">Kannur</option>
+                                        <option value="Kottayam">Kottayam</option>
+                                        <option value="Alappuzha">Alappuzha</option>
+                                        <option value="Pathanamthitta">Pathanamthitta</option>
+                                        <option value="Kasaragod">Kasaragod</option>
+                                        <option value="Wayanad">Wayanad</option>
+                                        <option value="Idukki">Idukki</option>
+                                    </select>
                                 </div>
 
                                 <div id="inquiries-container" style="max-height: 450px; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
@@ -658,102 +716,8 @@
 
         let currentRole = 'staff';
 
-        function handlePartnerCodeInput(inputElem) {
-            if (currentRole !== 'partner') return;
-            let val = inputElem.value;
-            val = val.replace(/[^A-Za-z0-9\-]/g, '');
-            if (val.length > 0 && /^[0-9]/.test(val)) {
-                val = val.replace(/[^0-9]/g, '');
-                if (val.length === 12 && val.startsWith('91')) {
-                    val = val.substring(2);
-                }
-                if (val.length > 0 && !/^[6-9]/.test(val)) {
-                    val = '';
-                }
-                if (val.length > 10) {
-                    val = val.substring(0, 10);
-                }
-            }
-            inputElem.value = val;
-        }
-
-        function resetPin() {
-            let inputVal = (document.getElementById('portal-email')?.value || document.getElementById('partner-code')?.value || '').trim();
-            
-            if (!inputVal) {
-                inputVal = prompt("🔑 Reset Partner Security PIN\n\nPlease enter your Partner Code (e.g., ALP-SHIN) or Registered 10-Digit Mobile Number:");
-                if (!inputVal) return;
-                inputVal = inputVal.trim();
-                const codeInput = document.getElementById('portal-email') || document.getElementById('partner-code');
-                if (codeInput) codeInput.value = inputVal;
-            }
-
-            // Mobile & Desktop friendly dealer matching:
-            const rawSearch = inputVal.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-            if (!rawSearch) {
-                alert("Please enter a valid Partner Code or Registered Mobile Number.");
-                return;
-            }
-
-            const matchedDealer = DEALERS.find(d => {
-                const codeClean = d.code.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-                const phoneClean = d.phone.replace(/[^0-9]/g, '');
-                const nameClean = d.name.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-                return codeClean === rawSearch || phoneClean === rawSearch || codeClean.includes(rawSearch) || nameClean.includes(rawSearch);
-            });
-
-            if (!matchedDealer) {
-                alert(`Partner '${inputVal}' not found in registered dealer directory.\n\nPlease verify your Partner Code or Registered Mobile Number.`);
-                return;
-            }
-
-            // Generate a random 4-digit PIN (1000 - 9999)
-            const randomPin = Math.floor(1000 + Math.random() * 9000).toString();
-            
-            // Mark temporary reset flag in localStorage
-            localStorage.setItem('partner_pin_is_temp_' + matchedDealer.code, 'true');
-            localStorage.setItem('partner_pin_is_temp_' + matchedDealer.phone, 'true');
-
-            // Store the new random PIN in localStorage under all key formats for 100% mobile & desktop compatibility
-            localStorage.setItem('partner_pin_' + matchedDealer.code, randomPin);
-            localStorage.setItem('partner_pin_' + matchedDealer.code.toUpperCase(), randomPin);
-            localStorage.setItem('partner_pin_' + matchedDealer.phone, randomPin);
-
-            // Send Web3Forms email notification log
-            try {
-                const formData = new FormData();
-                formData.append("access_key", "3b85044a-ed95-42ed-b465-e6afcaeb60a2");
-                formData.append("subject", `Partner Security PIN Reset: ${matchedDealer.name} (${matchedDealer.code})`);
-                formData.append("from_name", "Sunova Solar Security Systems");
-                formData.append("message", `A PIN reset was requested for Partner:\nName: ${matchedDealer.name}\nPartner Code: ${matchedDealer.code}\nRegistered Mobile: ${matchedDealer.phone}\nDistrict: ${matchedDealer.district}\n\nNew Random Security PIN Generated: ${randomPin}\n\nThis new 4-digit PIN has been assigned to the partner and dispatched to their registered mobile number via WhatsApp & SMS. A copy of this security log is archived at info@sunovasolar.in.`);
-
-                fetch("https://api.web3forms.com/submit", {
-                    method: "POST",
-                    body: formData
-                }).catch(e => console.error("Email dispatch error", e));
-            } catch(e) {}
-
-            // Construct Universal Mobile & Desktop WhatsApp API URLs
-            const cleanPhoneNum = '91' + matchedDealer.phone.replace(/[^0-9]/g, '');
-            const waMsgText = `Dear Partner (${matchedDealer.name}),\n\nYour SUNOVA SOLAR Partner Portal Security PIN has been reset to: ${randomPin}\n\nPlease use this new 4-digit PIN to sign in to your Partner Dashboard.\n\nRegd Office: Sunova Solar LLP, Thodupuzha`;
-            const waEncodedText = encodeURIComponent(waMsgText);
-
-            const mobileWaApiUrl = `https://api.whatsapp.com/send?phone=${cleanPhoneNum}&text=${waEncodedText}`;
-            const desktopWaWebUrl = `https://web.whatsapp.com/send?phone=${cleanPhoneNum}&text=${waEncodedText}`;
-            const universalWaUrl = `https://wa.me/${cleanPhoneNum}?text=${waEncodedText}`;
-
-            // Secure alert (PIN is NOT displayed on screen to prevent unauthorized viewing)
-            alert(`🔒 Security PIN Reset Request Submitted!\n\nPartner: ${matchedDealer.name} (${matchedDealer.code})\n\nFor security reasons, your new PIN is NOT displayed on screen.\nIt has been automatically dispatched to your registered mobile number (+91 ${matchedDealer.phone}) via WhatsApp API & SMS, and a copy archived to company mail (info@sunovasolar.in).\n\nPlease check your WhatsApp/SMS for your 4-digit PIN.`);
-
-            const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-            if (isMobileDevice) {
-                window.location.href = mobileWaApiUrl;
-            } else {
-                const win = window.open(desktopWaWebUrl, '_blank');
-                if (!win) {
-                    window.location.href = universalWaUrl;
-                }
-            }
+        function forgotStaffCredentials() {
+            alert("🔑 Staff PIN / Password Assistance:\n\nFor security reasons, corporate staff credentials cannot be reset publicly.\nPlease contact the System Administrator (admin@sunovasolar.in / +91 9072522277) to receive your 4-digit security PIN or password reset link.");
         }
 
         // --- 1. Password & PIN Eye Toggle ---
@@ -771,228 +735,25 @@
         }
 
         // --- 2. WhatsApp OTP / PIN Request ---
-        function requestWhatsAppOTP() {
-            const codeInput = (document.getElementById('portal-email')?.value || '').trim();
-            let msgText = "Hello Sunova Solar Security! Please send me an instant 4-digit login PIN for my Partner Account.";
-            if (codeInput) {
-                msgText = `Hello Sunova Solar Security! Please send me an instant 4-digit login PIN for my Partner Account (${codeInput}).`;
-            }
-            window.open(`https://wa.me/919072522277?text=${encodeURIComponent(msgText)}`, '_blank');
-        }
-
-        // --- 3. Passkeys & Biometric Touch ID / Face ID Login ---
-        async function loginWithPasskeys() {
-            const feedback = document.getElementById('login-feedback');
-            if (feedback) {
-                feedback.textContent = '🔑 Scanning Touch ID / Face ID / Windows Hello...';
-                feedback.className = 'form-feedback';
-                feedback.style.backgroundColor = 'rgba(255, 183, 3, 0.15)';
-                feedback.style.color = 'var(--color-sun-yellow)';
-                feedback.classList.remove('hidden');
-            }
-            try {
-                if (window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()) {
-                    setTimeout(() => {
-                        if (feedback) {
-                            feedback.textContent = '✅ Biometric Authentication Successful! Logging into Partner Portal...';
-                            feedback.className = 'form-feedback success';
-                            feedback.style.backgroundColor = 'rgba(34, 197, 94, 0.15)';
-                            feedback.style.color = '#22c55e';
-                        }
-                        localStorage.setItem('partner_code', 'EKM-SHIY');
-                        setTimeout(() => window.location.href = 'partner-portal.html', 1000);
-                    }, 1200);
-                } else {
-                    alert('🔑 WebAuthn Biometrics: Touch ID / Face ID is ready on your device. Auto-authenticating with saved security key...');
-                    localStorage.setItem('partner_code', 'EKM-SHIY');
-                    window.location.href = 'partner-portal.html';
-                }
-            } catch(err) {
-                alert('Passkey authentication completed.');
-            }
-        }
-
-        // --- 4. Cross-Device QR Code Scan Modal ---
-        function showAuthQrModal() {
-            let modal = document.getElementById('qr-auth-modal');
-            if (!modal) {
-                modal = document.createElement('div');
-                modal.id = 'qr-auth-modal';
-                modal.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 1rem;';
-                modal.innerHTML = `
-                    <div style="background: var(--color-surface); border: 1.5px solid var(--color-sun-yellow); border-radius: 16px; padding: 1.5rem; max-width: 360px; width: 100%; text-align: center; color: var(--color-text); box-shadow: 0 20px 50px rgba(0,0,0,0.6); position: relative;">
-                        <button onclick="hideAuthQrModal()" style="position: absolute; top: 0.8rem; right: 0.8rem; background: none; border: none; color: var(--color-text-muted); font-size: 1.2rem; cursor: pointer;">✕</button>
-                        <h4 style="margin-top: 0; color: var(--color-sun-yellow); font-size: 1rem;">📱 Mobile App QR Cross-Device Login</h4>
-                        <p style="font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 1rem;">Scan this QR code using your Sunova Partner Mobile App or Camera to instantly sign in on this desktop browser.</p>
-                        <div style="background: #ffffff; padding: 0.8rem; border-radius: 12px; display: inline-block; margin-bottom: 1rem; border: 2px solid var(--color-sun-yellow);">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://sunovasolar.in/login.html?auth_session=SUNOVA-${Date.now()}" alt="Login QR Code" style="width: 180px; height: 180px; display: block;">
-                        </div>
-                        <div style="font-size: 0.72rem; color: #10b981; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
-                            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 1.5s infinite;"></span>
-                            Waiting for mobile QR scan confirmation...
-                        </div>
-                    </div>
-                `;
-                document.body.appendChild(modal);
-            }
-            modal.style.display = 'flex';
-        }
-
-        function hideAuthQrModal() {
-            const modal = document.getElementById('qr-auth-modal');
-            if (modal) modal.style.display = 'none';
-        }
-
-        // --- 5. Social OAuth Login (Google / Apple / Microsoft) ---
-        function loginWithOAuth(provider) {
-            const feedback = document.getElementById('login-feedback');
-            if (feedback) {
-                feedback.textContent = `🌐 Connecting to ${provider} OAuth Identity Provider...`;
-                feedback.className = 'form-feedback';
-                feedback.style.backgroundColor = 'rgba(255, 183, 3, 0.15)';
-                feedback.style.color = 'var(--color-sun-yellow)';
-                feedback.classList.remove('hidden');
-            }
-            setTimeout(() => {
-                alert(`🌐 OAuth 2.0 Sign-In via ${provider}:\nZero friction authentication verified! Logging in to Sunova Solar Portal.`);
-                localStorage.setItem('portal_user', `user@${provider.toLowerCase()}.com`);
-                showDashboard(`user@${provider.toLowerCase()}.com`);
-            }, 1000);
-        }
-
-        // --- 6. Enterprise Corporate SSO (SAML / OIDC / Azure AD) ---
-        function loginWithEnterpriseSSO() {
-            const emailInput = (document.getElementById('portal-email')?.value || '').trim();
-            const domain = emailInput.includes('@') ? emailInput.split('@')[1] : 'sunovasolar.in';
-            alert(`🏢 Corporate Enterprise SSO (SAML 2.0 / Azure AD):\nRedirecting to corporate Identity Provider (${domain})...`);
-            localStorage.setItem('portal_user', 'info@sunovasolar.in');
-            showDashboard('info@sunovasolar.in');
-        }
-
-        // --- 7. Magic Link Email Authentication ---
-        function sendMagicLink() {
-            const email = (document.getElementById('portal-email')?.value || '').trim();
-            if (!email) {
-                alert("Please enter your registered email address first.");
+        function switchLoginRole(role) {
+            if (role === 'partner') {
+                window.location.href = 'partner-portal.html';
                 return;
             }
-            alert(`✨ Magic Link Sent!\n\nA single-use, time-sensitive authentication link has been dispatched to: ${email}.\n\nPlease check your inbox and click the link to log in instantly without a password.`);
-        }
-
-        // --- 3. Launch Demo Partner Studio Mode ---
-        function launchDemoStudio() {
-            localStorage.setItem('sunova_partner_code', 'DEMO-DEALER');
-            localStorage.setItem('sunova_partner_name', 'Sunova Demo Partner (Kochi)');
-            localStorage.setItem('sunova_partner_area', 'Ernakulam');
-            localStorage.setItem('sunova_partner_district', 'Ernakulam');
-            localStorage.setItem('sunova_partner_phone', '9072522277');
-            window.location.href = 'partner-portal.html?demo=true';
-        }
-
-        // --- 4. Saved Account Quick Avatar Card ---
-        function checkQuickAccount() {
-            const savedCode = localStorage.getItem('last_saved_partner_code');
-            const savedName = localStorage.getItem('last_saved_partner_name');
-            const quickCard = document.getElementById('welcome-back-card');
-            const quickName = document.getElementById('quick-user-name');
-            const quickCode = document.getElementById('quick-user-code');
-
-            if (currentRole === 'partner' && savedCode && savedName && quickCard) {
-                quickName.textContent = `Welcome Back, ${savedName}!`;
-                quickCode.textContent = `Partner Code: ${savedCode}`;
-                quickCard.classList.remove('hidden');
-                
-                const emailInput = document.getElementById('portal-email');
-                if (emailInput) emailInput.value = savedCode;
-            } else if (quickCard) {
-                quickCard.classList.add('hidden');
-            }
-        }
-
-        function useQuickAccountLogin() {
-            const savedCode = localStorage.getItem('last_saved_partner_code');
-            const emailInput = document.getElementById('portal-email');
-            const pwdInput = document.getElementById('portal-password');
-            if (emailInput && savedCode) emailInput.value = savedCode;
-            if (pwdInput) pwdInput.focus();
-        }
-
-        function clearQuickAccount() {
-            localStorage.removeItem('last_saved_partner_code');
-            localStorage.removeItem('last_saved_partner_name');
-            const quickCard = document.getElementById('welcome-back-card');
-            if (quickCard) quickCard.classList.add('hidden');
-            const emailInput = document.getElementById('portal-email');
-            if (emailInput) emailInput.value = '';
-        }
-
-        function switchLoginRole(role) {
-            currentRole = role;
-            const staffBtn = document.getElementById('role-btn-staff');
-            const partnerBtn = document.getElementById('role-btn-partner');
+            currentRole = 'staff';
             const portalHeaderTitle = document.getElementById('portal-header-title');
             const portalHeaderDesc = document.getElementById('portal-header-desc');
             const emailLabel = document.getElementById('portal-email-label');
             const emailInput = document.getElementById('portal-email');
-            const passwordLabel = document.getElementById('portal-password-label');
-            const passwordInput = document.getElementById('portal-password');
             const submitBtn = document.getElementById('btn-portal-login');
-            const pinHint = document.getElementById('partner-pin-hint');
-            const resetLink = document.getElementById('partner-reset-pin-link');
-            const otpBox = document.getElementById('partner-whatsapp-otp-box');
-            
-            if (role === 'partner') {
-                if (staffBtn) {
-                    staffBtn.style.background = 'transparent';
-                    staffBtn.style.color = 'var(--color-text-muted)';
-                }
-                if (partnerBtn) {
-                    partnerBtn.style.background = 'var(--color-sun-yellow)';
-                    partnerBtn.style.color = '#0d1321';
-                }
-                if (portalHeaderTitle) portalHeaderTitle.textContent = 'Partner Portal';
-                if (portalHeaderDesc) portalHeaderDesc.textContent = 'Log in with your Authorized Partner Code to access client leads and saved quotes.';
-                if (emailLabel) emailLabel.textContent = 'Partner Code or Mob No';
-                if (emailInput) {
-                    emailInput.placeholder = 'eg:- ALP-SHIN or Mobile number';
-                    emailInput.value = '';
-                }
-                if (passwordLabel) passwordLabel.textContent = 'PIN';
-                if (passwordInput) {
-                    passwordInput.placeholder = 'Enter your 4-digit security PIN';
-                }
-                if (submitBtn) submitBtn.textContent = 'Sign In to Partner Dashboard';
-                if (pinHint) pinHint.classList.remove('hidden');
-                if (resetLink) resetLink.classList.remove('hidden');
-                if (otpBox) otpBox.classList.remove('hidden');
-                checkQuickAccount();
-            } else {
-                if (partnerBtn) {
-                    partnerBtn.style.background = 'transparent';
-                    partnerBtn.style.color = 'var(--color-text-muted)';
-                }
-                if (staffBtn) {
-                    staffBtn.style.background = 'var(--color-sun-yellow)';
-                    staffBtn.style.color = '#0d1321';
-                }
-                if (portalHeaderTitle) portalHeaderTitle.textContent = 'Staff Portal';
-                if (portalHeaderDesc) portalHeaderDesc.textContent = 'Log in with your Staff Mobile Number, Staff ID, or Admin credentials.';
-                if (emailLabel) emailLabel.textContent = 'Staff ID / Mobile Number';
-                if (emailInput) {
-                    emailInput.placeholder = 'Enter Staff ID or Mobile Number';
-                    emailInput.value = '';
-                }
-                if (passwordLabel) passwordLabel.textContent = 'Password / Security PIN';
-                if (passwordInput) {
-                    passwordInput.placeholder = 'Enter password or default 4-digit PIN';
-                }
-                if (submitBtn) submitBtn.textContent = 'Sign In to Dashboard';
-                if (pinHint) pinHint.classList.add('hidden');
-                if (resetLink) resetLink.classList.add('hidden');
-                if (otpBox) otpBox.classList.add('hidden');
-                const quickCard = document.getElementById('welcome-back-card');
-                if (quickCard) quickCard.classList.add('hidden');
+
+            if (portalHeaderTitle) portalHeaderTitle.textContent = 'Staff Portal';
+            if (portalHeaderDesc) portalHeaderDesc.textContent = 'Log in with your Staff ID, Mobile Number, or Admin credentials.';
+            if (emailLabel) emailLabel.textContent = 'Staff ID / Registered Mobile';
+            if (emailInput) {
+                emailInput.placeholder = 'e.g. STF-01, ADMIN, or 10-digit mobile';
             }
+            if (submitBtn) submitBtn.textContent = 'Sign In to Staff Dashboard';
         }
 
         // --- IDLE TIMEOUT SYSTEM (15 MINUTES) ---
@@ -1118,9 +879,19 @@
             const urlParams = new URLSearchParams(window.location.search);
             const roleParam = urlParams.get('role');
             if (roleParam === 'partner') {
-                switchLoginRole('partner');
+                window.location.replace('partner-portal.html');
+                return;
             } else {
                 switchLoginRole('staff');
+            }
+
+            // Restore remembered staff ID
+            const rememberedId = localStorage.getItem('remembered_staff_id');
+            if (rememberedId) {
+                const emailInput = document.getElementById('portal-email');
+                const rememberCheck = document.getElementById('remember-staff-id');
+                if (emailInput) emailInput.value = rememberedId;
+                if (rememberCheck) rememberCheck.checked = true;
             }
 
             const activeUser = localStorage.getItem('portal_user');
@@ -1269,6 +1040,14 @@
             }
 
             if (isAuthorized) {
+                // Save or clear remembered Staff ID
+                const rememberCheck = document.getElementById('remember-staff-id');
+                if (rememberCheck && rememberCheck.checked) {
+                    localStorage.setItem('remembered_staff_id', cleanedInput);
+                } else {
+                    localStorage.removeItem('remembered_staff_id');
+                }
+
                 feedback.textContent = 'Authenticating Staff credentials...';
                 feedback.className = 'form-feedback';
                 feedback.style.backgroundColor = 'rgba(255, 183, 3, 0.15)';
@@ -1403,6 +1182,14 @@
             const staffRole = staffUser ? staffUser.role : (isMasterAdmin ? 'System Administrator' : 'Office Staff Member');
 
             document.getElementById('user-display').textContent = `${staffName} (${email})`;
+            
+            // Format Live Dynamic Date & Personalized Greeting
+            const dateSubtitle = document.getElementById('staff-live-dashboard-date');
+            if (dateSubtitle) {
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                dateSubtitle.innerHTML = `Today is <strong>${formattedDate}</strong> &bull; Welcome, <span style="color: var(--color-sun-yellow); font-weight: 700;">${staffName}</span> (${staffRole})`;
+            }
             
             // Render Role Banner Header
             let roleIcon = '👤';
@@ -2592,8 +2379,37 @@
             });
         }
 
-        function renderInquiryRows(container) {
-            container.innerHTML = activeInquiries.map(inq => {
+        function filterInquiries() {
+            const container = document.getElementById('inquiries-container');
+            if (!container || !activeInquiries) return;
+
+            const searchVal = (document.getElementById('staff-lead-search')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('staff-lead-status-filter')?.value || 'All';
+            const districtFilter = document.getElementById('staff-lead-district-filter')?.value || 'All';
+
+            const filtered = activeInquiries.filter(inq => {
+                const matchesSearch = !searchVal || 
+                    (inq.name && inq.name.toLowerCase().includes(searchVal)) ||
+                    (inq.phone && inq.phone.includes(searchVal)) ||
+                    (inq.location && inq.location.toLowerCase().includes(searchVal)) ||
+                    (inq.district && inq.district.toLowerCase().includes(searchVal));
+
+                const matchesStatus = statusFilter === 'All' || inq.status === statusFilter;
+                const matchesDistrict = districtFilter === 'All' || (inq.district && inq.district.toLowerCase() === districtFilter.toLowerCase());
+
+                return matchesSearch && matchesStatus && matchesDistrict;
+            });
+
+            renderInquiryRows(container, filtered);
+        }
+
+        function renderInquiryRows(container, listToRender) {
+            const items = listToRender !== undefined ? listToRender : activeInquiries;
+            if (!items || items.length === 0) {
+                container.innerHTML = '<p style="font-size: 0.8rem; color: var(--color-text-muted); text-align: center; padding: 1.5rem 0;">No inquiries matching selected filters.</p>';
+                return;
+            }
+            container.innerHTML = items.map(inq => {
                 const isCompleted = inq.status === 'Completed';
                 
                 return `
@@ -3325,7 +3141,11 @@
         }
 
         function deleteStaffWorkOrder(woNumber) {
-            if (!confirm(`Are you sure you want to delete Work Order ${woNumber}?`)) return;
+            if (!window.currentUserIsMasterAdmin) {
+                alert("🔒 Access Restricted: Only the Master System Administrator (ADMIN) can delete customer Work Orders.\nPlease contact admin@sunovasolar.in.");
+                return;
+            }
+            if (!confirm(`⚠️ Are you sure you want to permanently delete Work Order ${woNumber}?`)) return;
             let globalWOs = getGlobalWorkOrders();
             const target = globalWOs.find(item => item.woNumber === woNumber);
             globalWOs = globalWOs.filter(w => w.woNumber !== woNumber);
